@@ -36,7 +36,7 @@ def build_docx():
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r = p.add_run(SUBTITLE)
     r.italic = True
-    p = doc.add_paragraph("Выполнил(а): ______________________     Группа: __________")
+    p = doc.add_paragraph("Выполнил: Мамадорифов Таки")
     p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
 
     for t in INTRO:
@@ -97,7 +97,7 @@ section{{background:#fff;border-radius:12px;padding:1.5rem 1.8rem;margin:1.5rem 
 h2{{color:#C1272D;margin-top:0}} .lead{{font-size:1.05rem}}
 figure{{margin:1rem 0;overflow-x:auto}} li{{margin:.35rem 0}}
 </style></head><body>
-<header><h1>{escape(TITLE)}</h1><p>{escape(SUBTITLE)}</p></header>
+<header><h1>{escape(TITLE)}</h1><p>{escape(SUBTITLE)}</p><p style="color:#F0EDE8;margin-top:.6rem">Выполнил: Мамадорифов Таки</p></header>
 <main><section>{intro}</section>
 {''.join(parts)}
 <section><h2>{escape(WHY_TITLE)}</h2><ul>{why}</ul></section></main>
