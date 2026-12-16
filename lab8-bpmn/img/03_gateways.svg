@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 780" width="900" height="780" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<defs>
+<marker id="seqArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+  <path d="M0,0 L12,6 L0,12 Z" fill="#1f1f1f"/></marker>
+<marker id="msgArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto">
+  <path d="M0,0 L12,6 L0,12 Z" fill="white" stroke="#1f1f1f" stroke-width="1.3"/></marker>
+<marker id="msgStart" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse">
+  <circle cx="5" cy="5" r="4" fill="white" stroke="#1f1f1f" stroke-width="1.3"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="22.0" font-size="15" text-anchor="start" dominant-baseline="middle" font-weight="bold" fill="#C1272D" style="">а) Эксклюзивный шлюз (XOR) — выбирается ровно один путь</text>
+<circle cx="62" cy="140" r="20" fill="#e8f5e9" stroke="#1f1f1f" stroke-width="2"/>
+<text x="62" y="177.6" font-size="12" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Клиент пришёл</text>
+<polyline points="82,140 124,140" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polygon points="150,114 176,140 150,166 124,140" fill="#fff3e0" stroke="#1f1f1f" stroke-width="1.8"/>
+<line x1="140.12" y1="130.12" x2="159.88" y2="149.88" stroke="#1f1f1f" stroke-width="4"/><line x1="140.12" y1="149.88" x2="159.88" y2="130.12" stroke="#1f1f1f" stroke-width="4"/>
+<text x="122" y="106.0" font-size="12" text-anchor="end" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Записан заранее?</text>
+<polyline points="150,114 150,85 240,85" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<text x="158" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" font-weight="normal" fill="#333" style="">Да</text>
+<polyline points="150,166 150,195 240,195" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<text x="158" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" font-weight="normal" fill="#333" style="">Нет</text>
+<rect x="240" y="55" width="190" height="60" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<text x="335.0" y="77.2" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Проводить к креслу</text>
+<text x="335.0" y="92.8" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">мастера</text>
+<rect x="240" y="165" width="190" height="60" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<text x="335.0" y="187.2" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Предложить ближайшее</text>
+<text x="335.0" y="202.8" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">свободное время</text>
+<polyline points="430,85 500,85 500,114" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="430,195 500,195 500,166" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polygon points="500,114 526,140 500,166 474,140" fill="#fff3e0" stroke="#1f1f1f" stroke-width="1.8"/>
+<line x1="490.12" y1="130.12" x2="509.88" y2="149.88" stroke="#1f1f1f" stroke-width="4"/><line x1="490.12" y1="149.88" x2="509.88" y2="130.12" stroke="#1f1f1f" stroke-width="4"/>
+<polyline points="526,140 580,140" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<rect x="580" y="110" width="160" height="60" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<text x="660.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Начать обслуживание</text>
+<polyline points="740,140 806,140" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<circle cx="830" cy="140" r="20" fill="#fdecea" stroke="#1f1f1f" stroke-width="4.5"/>
+<text x="830" y="177.6" font-size="12" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Визит начат</text>
+<text x="20" y="262.0" font-size="15" text-anchor="start" dominant-baseline="middle" font-weight="bold" fill="#C1272D" style="">б) Параллельный шлюз (AND) — все ветви выполняются одновременно</text>
+<circle cx="62" cy="390" r="20" fill="#e8f5e9" stroke="#1f1f1f" stroke-width="2"/>
+<circle cx="62" cy="390" r="11.0" fill="white" stroke="#1f1f1f" stroke-width="1.4"/><line x1="70.2" y1="390.0" x2="73.0" y2="390.0" stroke="#1f1f1f" stroke-width="1"/><line x1="69.1" y1="394.1" x2="71.5" y2="395.5" stroke="#1f1f1f" stroke-width="1"/><line x1="66.1" y1="397.1" x2="67.5" y2="399.5" stroke="#1f1f1f" stroke-width="1"/><line x1="62.0" y1="398.2" x2="62.0" y2="401.0" stroke="#1f1f1f" stroke-width="1"/><line x1="57.9" y1="397.1" x2="56.5" y2="399.5" stroke="#1f1f1f" stroke-width="1"/><line x1="54.9" y1="394.1" x2="52.5" y2="395.5" stroke="#1f1f1f" stroke-width="1"/><line x1="53.8" y1="390.0" x2="51.0" y2="390.0" stroke="#1f1f1f" stroke-width="1"/><line x1="54.9" y1="385.9" x2="52.5" y2="384.5" stroke="#1f1f1f" stroke-width="1"/><line x1="57.9" y1="382.9" x2="56.5" y2="380.5" stroke="#1f1f1f" stroke-width="1"/><line x1="62.0" y1="381.8" x2="62.0" y2="379.0" stroke="#1f1f1f" stroke-width="1"/><line x1="66.1" y1="382.9" x2="67.5" y2="380.5" stroke="#1f1f1f" stroke-width="1"/><line x1="69.1" y1="385.9" x2="71.5" y2="384.5" stroke="#1f1f1f" stroke-width="1"/><polyline points="62,382.9 62,390 67.0,390" fill="none" stroke="#1f1f1f" stroke-width="1.4"/>
+<text x="62" y="427.6" font-size="12" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">За 10 мин до</text>
+<text x="62" y="442.0" font-size="12" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">клиента</text>
+<polyline points="84,390 124,390" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polygon points="150,364 176,390 150,416 124,390" fill="#fff3e0" stroke="#1f1f1f" stroke-width="1.8"/>
+<line x1="137.0" y1="390" x2="163.0" y2="390" stroke="#1f1f1f" stroke-width="4"/><line x1="150" y1="377.0" x2="150" y2="403.0" stroke="#1f1f1f" stroke-width="4"/>
+<polyline points="150,364 150,315 240,315" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<rect x="240" y="288" width="190" height="54" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<text x="335.0" y="307.2" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Продезинфицировать</text>
+<text x="335.0" y="322.8" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">инструменты</text>
+<polyline points="430,315 500,315 500,364" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="176,390 240,390" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<rect x="240" y="363" width="190" height="54" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<text x="335.0" y="390.0" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Нагреть полотенце</text>
+<polyline points="430,390 474,390" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="150,416 150,465 240,465" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<rect x="240" y="438" width="190" height="54" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<text x="335.0" y="465.0" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Приготовить кофе</text>
+<polyline points="430,465 500,465 500,416" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polygon points="500,364 526,390 500,416 474,390" fill="#fff3e0" stroke="#1f1f1f" stroke-width="1.8"/>
+<line x1="487.0" y1="390" x2="513.0" y2="390" stroke="#1f1f1f" stroke-width="4"/><line x1="500" y1="377.0" x2="500" y2="403.0" stroke="#1f1f1f" stroke-width="4"/>
+<polyline points="526,390 580,390" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<rect x="580" y="360" width="160" height="60" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<text x="660.0" y="382.2" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Пригласить клиента в</text>
+<text x="660.0" y="397.8" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">кресло</text>
+<polyline points="740,390 806,390" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<circle cx="830" cy="390" r="20" fill="#fdecea" stroke="#1f1f1f" stroke-width="4.5"/>
+<text x="830" y="427.6" font-size="12" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Место готово</text>
+<text x="20" y="515.0" font-size="15" text-anchor="start" dominant-baseline="middle" font-weight="bold" fill="#C1272D" style="">в) Инклюзивный шлюз (OR) — выбирается один или несколько путей</text>
+<circle cx="62" cy="650" r="20" fill="#e8f5e9" stroke="#1f1f1f" stroke-width="2"/>
+<text x="62" y="687.6" font-size="12" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Клиент выбрал</text>
+<text x="62" y="702.0" font-size="12" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">услуги</text>
+<polyline points="82,650 124,650" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polygon points="150,624 176,650 150,676 124,650" fill="#fff3e0" stroke="#1f1f1f" stroke-width="1.8"/>
+<circle cx="150" cy="650" r="11.7" fill="none" stroke="#1f1f1f" stroke-width="3.2"/>
+<text x="140" y="588.0" font-size="12" text-anchor="end" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Какие услуги</text>
+<text x="140" y="603.0" font-size="12" text-anchor="end" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">выбраны?</text>
+<polyline points="150,624 150,575 240,575" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<text x="158" y="565.0" font-size="12" text-anchor="start" dominant-baseline="middle" font-weight="normal" fill="#333" style="">стрижка</text>
+<rect x="240" y="548" width="190" height="54" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<text x="335.0" y="575.0" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Стрижка</text>
+<polyline points="430,575 500,575 500,624" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="176,650 240,650" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<text x="182" y="640.0" font-size="12" text-anchor="start" dominant-baseline="middle" font-weight="normal" fill="#333" style="">борода</text>
+<rect x="240" y="623" width="190" height="54" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<text x="335.0" y="650.0" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Оформление бороды</text>
+<polyline points="430,650 474,650" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="150,676 150,725 240,725" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<text x="158" y="715.0" font-size="12" text-anchor="start" dominant-baseline="middle" font-weight="normal" fill="#333" style="">окрашивание</text>
+<rect x="240" y="698" width="190" height="54" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<text x="335.0" y="725.0" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Окрашивание</text>
+<polyline points="430,725 500,725 500,676" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polygon points="500,624 526,650 500,676 474,650" fill="#fff3e0" stroke="#1f1f1f" stroke-width="1.8"/>
+<circle cx="500" cy="650" r="11.7" fill="none" stroke="#1f1f1f" stroke-width="3.2"/>
+<polyline points="526,650 580,650" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<rect x="580" y="620" width="160" height="60" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<text x="660.0" y="650.0" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Рассчитать стоимость</text>
+<polyline points="740,650 806,650" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<circle cx="830" cy="650" r="20" fill="#fdecea" stroke="#1f1f1f" stroke-width="4.5"/>
+<text x="830" y="687.6" font-size="12" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Счёт выставлен</text>
+</svg>
