@@ -11,11 +11,11 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from bpmn_svg import Diagram  # noqa: E402
 
 ROOT = pathlib.Path(__file__).parent.parent
-W, H = 1640, 640
+W, H = 1770, 640
 
 # ---------------------------------------------------------------- участники
-CLIENT = dict(id="Participant_Client", name="Клиент (компания-заказчик)", x=20, y=20, w=1600, h=60)
-AGENCY = dict(id="Participant_Agency", name="Event-агентство", x=20, y=140, w=1600, h=470)
+CLIENT = dict(id="Participant_Client", name="Клиент (компания-заказчик)", x=20, y=20, w=1730, h=60)
+AGENCY = dict(id="Participant_Agency", name="Event-агентство", x=20, y=140, w=1730, h=470)
 LANES = [
     dict(id="Lane_Manager", name="Менеджер проекта", y=140, h=190),
     dict(id="Lane_Coord", name="Координатор", y=330, h=280),
@@ -42,67 +42,75 @@ M, C = "Lane_Manager", "Lane_Coord"
 ev("Start", "startMsg", M, 115, 250, "Заявка на корпоратив")
 tk("T_Req", "user", M, 145, 250, 120, 70, "Собрать требования")
 tk("T_Est", "user", M, 290, 250, 120, 70, "Составить смету")
-tk("T_Send", "send", M, 435, 250, 120, 70, "Отправить смету клиенту")
-ev("E_Answer", "catchMsg", M, 605, 250, "Ответ клиента")
-gw("G_Budget", "xor", M, 680, 250, "Бюджет утверждён?")
-tk("T_Fix", "user", M, 640, 175, 150, 50, "Скорректировать смету")
-gw("G_AndSplit", "and", C, 770, 465)
-tk("T_Venue", "user", C, 830, 420, 140, 60, "Забронировать площадку")
-tk("T_Host", "user", C, 830, 535, 140, 60, "Найти ведущего")
-gw("G_AndJoin", "and", C, 1020, 465)
-gw("G_OrSplit", "or", C, 1100, 465, "Какие опции выбрал клиент?")
-tk("T_Food", "user", C, 1200, 385, 150, 56, "Заказать кейтеринг")
-tk("T_Photo", "user", C, 1200, 465, 150, 56, "Договориться с фотографом")
-tk("T_Bus", "user", C, 1200, 545, 150, 56, "Организовать трансфер гостей")
-gw("G_OrJoin", "or", C, 1400, 465)
-tk("T_Event", "sub", M, 1400, 250, 130, 70, "Провести мероприятие", marker="sub")
-ev("End", "endMsg", M, 1580, 250, "Счёт выставлен")
+gw("G_Merge", "xor", M, 465, 250)
+tk("T_Send", "send", M, 525, 250, 120, 70, "Отправить смету клиенту")
+ev("E_Answer", "catchMsg", M, 695, 250, "Ответ клиента")
+gw("G_Budget", "xor", M, 770, 250, "Бюджет утверждён?")
+tk("T_Fix", "user", M, 730, 175, 150, 50, "Скорректировать смету")
+gw("G_AndSplit", "and", C, 860, 465)
+tk("T_Venue", "user", C, 920, 420, 140, 60, "Забронировать площадку")
+tk("T_Host", "user", C, 920, 535, 140, 60, "Найти ведущего")
+gw("G_AndJoin", "and", C, 1110, 465)
+gw("G_OrSplit", "or", C, 1190, 465, "Какие опции выбрал клиент?")
+tk("T_Food", "user", C, 1290, 385, 150, 56, "Заказать кейтеринг")
+tk("T_Photo", "user", C, 1290, 465, 150, 56, "Договориться с фотографом")
+tk("T_Bus", "user", C, 1290, 545, 150, 56, "Организовать трансфер гостей")
+gw("G_OrJoin", "or", C, 1490, 465)
+tk("T_Event", "sub", M, 1490, 250, 130, 70, "Провести мероприятие", marker="sub")
+ev("End", "endMsg", M, 1670, 250, "Счёт выставлен")
+
+# подписи шлюзов: (x, y, w, h) — первая строка текста начинается в (x, y+8)
+GW_LABELS = {"G_Budget": (780, 280, 75, 32, ["Бюджет", "утверждён?"]),
+             "G_OrSplit": (1197, 402, 90, 32, ["Какие опции", "выбрал клиент?"])}
 
 # ---------------------------------------------------------------- потоки управления
 F = []
 
 
-def fl(src, tgt, pts, name=None, label_at=None):
-    F.append(dict(id=f"Flow_{len(F) + 1}", src=src, tgt=tgt, pts=pts, name=name, label_at=label_at))
+def fl(src, tgt, pts, name=None, label_at=None, default=False):
+    F.append(dict(id=f"Flow_{len(F) + 1}", src=src, tgt=tgt, pts=pts, name=name, label_at=label_at, default=default))
 
 
 fl("Start", "T_Req", [(135, 250), (145, 250)])
 fl("T_Req", "T_Est", [(265, 250), (290, 250)])
-fl("T_Est", "T_Send", [(410, 250), (435, 250)])
-fl("T_Send", "E_Answer", [(555, 250), (585, 250)])
-fl("E_Answer", "G_Budget", [(625, 250), (655, 250)])
-fl("G_Budget", "T_Fix", [(680, 225), (680, 200)], "Нет", (688, 213))
-fl("T_Fix", "T_Send", [(640, 175), (495, 175), (495, 215)])
-fl("G_Budget", "G_AndSplit", [(705, 250), (770, 250), (770, 440)], "Да", (728, 240))
-fl("G_AndSplit", "T_Venue", [(795, 465), (810, 465), (810, 420), (830, 420)])
-fl("G_AndSplit", "T_Host", [(770, 490), (770, 535), (830, 535)])
-fl("T_Venue", "G_AndJoin", [(970, 420), (1020, 420), (1020, 440)])
-fl("T_Host", "G_AndJoin", [(970, 535), (1020, 535), (1020, 490)])
-fl("G_AndJoin", "G_OrSplit", [(1045, 465), (1075, 465)])
-fl("G_OrSplit", "T_Food", [(1100, 440), (1100, 385), (1200, 385)], "кейтеринг", (1106, 374))
-fl("G_OrSplit", "T_Photo", [(1125, 465), (1200, 465)], "фотограф", (1130, 454))
-fl("G_OrSplit", "T_Bus", [(1100, 490), (1100, 545), (1200, 545)], "трансфер", (1106, 534))
-fl("T_Food", "G_OrJoin", [(1350, 385), (1400, 385), (1400, 440)])
-fl("T_Photo", "G_OrJoin", [(1350, 465), (1375, 465)])
-fl("T_Bus", "G_OrJoin", [(1350, 545), (1400, 545), (1400, 490)])
-fl("G_OrJoin", "T_Event", [(1425, 465), (1465, 465), (1465, 285)])
-fl("T_Event", "End", [(1530, 250), (1560, 250)])
+fl("T_Est", "G_Merge", [(410, 250), (440, 250)])
+fl("G_Merge", "T_Send", [(490, 250), (525, 250)])
+fl("T_Send", "E_Answer", [(645, 250), (675, 250)])
+fl("E_Answer", "G_Budget", [(715, 250), (745, 250)])
+fl("G_Budget", "T_Fix", [(770, 225), (770, 200)], "Нет", (778, 213))
+fl("T_Fix", "G_Merge", [(730, 175), (465, 175), (465, 225)])
+fl("G_Budget", "G_AndSplit", [(795, 250), (860, 250), (860, 440)], "Да", (812, 240))
+fl("G_AndSplit", "T_Venue", [(885, 465), (900, 465), (900, 420), (920, 420)])
+fl("G_AndSplit", "T_Host", [(860, 490), (860, 535), (920, 535)])
+fl("T_Venue", "G_AndJoin", [(1060, 420), (1110, 420), (1110, 440)])
+fl("T_Host", "G_AndJoin", [(1060, 535), (1110, 535), (1110, 490)])
+fl("G_AndJoin", "G_OrSplit", [(1135, 465), (1165, 465)])
+fl("G_OrSplit", "T_Food", [(1190, 440), (1190, 385), (1290, 385)], "кейтеринг", (1196, 374))
+fl("G_OrSplit", "T_Photo", [(1215, 465), (1290, 465)], "фотограф", (1220, 454))
+fl("G_OrSplit", "T_Bus", [(1190, 490), (1190, 545), (1290, 545)], "трансфер", (1196, 534))
+fl("G_OrSplit", "G_OrJoin", [(1190, 490), (1190, 590), (1490, 590), (1490, 490)],
+   "без доп. опций (по умолчанию)", (1260, 580), default=True)
+fl("T_Food", "G_OrJoin", [(1440, 385), (1490, 385), (1490, 440)])
+fl("T_Photo", "G_OrJoin", [(1440, 465), (1465, 465)])
+fl("T_Bus", "G_OrJoin", [(1440, 545), (1490, 545), (1490, 490)])
+fl("G_OrJoin", "T_Event", [(1515, 465), (1555, 465), (1555, 285)])
+fl("T_Event", "End", [(1620, 250), (1650, 250)])
 
 # ---------------------------------------------------------------- потоки сообщений
 MSG = [
     dict(id="Msg_Request", name="заявка", src=CLIENT["id"], tgt="Start", pts=[(115, 80), (115, 230)], label_at=(123, 110)),
-    dict(id="Msg_Estimate", name="смета", src="T_Send", tgt=CLIENT["id"], pts=[(470, 215), (470, 80)], label_at=(478, 110)),
+    dict(id="Msg_Estimate", name="смета", src="T_Send", tgt=CLIENT["id"], pts=[(560, 215), (560, 80)], label_at=(568, 110)),
     dict(id="Msg_Answer", name="решение по бюджету и выбор опций", src=CLIENT["id"], tgt="E_Answer",
-         pts=[(605, 80), (605, 230)], label_at=(613, 110)),
-    dict(id="Msg_Invoice", name="счёт", src="End", tgt=CLIENT["id"], pts=[(1580, 230), (1580, 80)], label_at=(1540, 110)),
+         pts=[(695, 80), (695, 230)], label_at=(703, 110)),
+    dict(id="Msg_Invoice", name="счёт", src="End", tgt=CLIENT["id"], pts=[(1670, 230), (1670, 80)], label_at=(1630, 110)),
 ]
 
 # ---------------------------------------------------------------- аннотации
 ANN = [
     dict(id="Ann_Loop", text="Смета дорабатывается, пока клиент не утвердит бюджет",
-         x=830, y=150, w=200, h=56, link="G_Budget", pts=[(830, 195), (698, 240)]),
-    dict(id="Ann_Or", text="Можно выбрать одну, две или все три опции",
-         x=1080, y=160, w=200, h=56, link="G_OrSplit", pts=[(1090, 216), (1096, 443)]),
+         x=920, y=150, w=200, h=56, link="G_Budget", pts=[(920, 195), (788, 240)]),
+    dict(id="Ann_Or", text="Можно выбрать одну, две или все три опции; если ничего не выбрано — путь по умолчанию",
+         x=1170, y=150, w=260, h=64, link="G_OrSplit", pts=[(1180, 214), (1186, 443)]),
 ]
 
 
@@ -118,7 +126,7 @@ def build_svg():
         d.annotation(a["x"], a["y"], a["w"], a["h"], a["text"])
         d.assoc(a["pts"])
     for f in F:
-        d.seq(f["pts"], f["name"], f["label_at"])
+        d.seq(f["pts"], f["name"], f["label_at"], default=f["default"])
     for m in MSG:
         d.msg(m["pts"], m["name"], m["label_at"])
     kinds = {"user": "user", "send": "send", "sub": None}
@@ -135,8 +143,9 @@ def build_svg():
         else:
             d.task(n["x"], n["y"], n["name"], w=n["w"], h=n["h"], kind=kinds[t], marker=n.get("marker"))
     # подписи шлюзов
-    d.text(690, 288, "Бюджет", size=12, anchor="start")
-    d.text(690, 303, "утверждён?", size=12, anchor="start")
+    for x, y, w, h, lines in GW_LABELS.values():
+        for k, ln in enumerate(lines):
+            d.text(x, y + 8 + 15 * k, ln, size=12, anchor="start")
     return d
 
 
@@ -159,7 +168,8 @@ def build_bpmn():
         body += "".join(f"<bpmn:outgoing>{x}</bpmn:outgoing>" for x in out[i])
         if n["type"] in ("startMsg", "catchMsg", "endMsg"):
             body += f'<bpmn:messageEventDefinition id="Def_{i}"/>'
-        proc.append(f'    <bpmn:{tag} id="{i}" name={quoteattr(n["name"])}>{body}</bpmn:{tag}>')
+        dflt = "".join(f' default="{f["id"]}"' for f in F if f["src"] == i and f["default"])
+        proc.append(f'    <bpmn:{tag} id="{i}" name={quoteattr(n["name"])}{dflt}>{body}</bpmn:{tag}>')
     for f in F:
         nm = f' name={quoteattr(f["name"])}' if f["name"] else ""
         proc.append(f'    <bpmn:sequenceFlow id="{f["id"]}"{nm} sourceRef="{f["src"]}" targetRef="{f["tgt"]}"/>')
@@ -186,15 +196,23 @@ def build_bpmn():
                   f'{bounds(AGENCY["x"] + 30, ln["y"], AGENCY["w"] - 30, ln["h"])}</bpmndi:BPMNShape>')
     for i, n in N.items():
         exp = ' isExpanded="false"' if n["type"] == "sub" else ""
+        lab = ""
+        if i in GW_LABELS:
+            lx, ly, lw, lh, _ = GW_LABELS[i]
+            lab = f"<bpmndi:BPMNLabel>{bounds(lx, ly, lw, lh)}</bpmndi:BPMNLabel>"
         di.append(f'      <bpmndi:BPMNShape id="{i}_di" bpmnElement="{i}"{exp}>'
-                  f'{bounds(n["x"], n["y"], n["w"], n["h"])}</bpmndi:BPMNShape>')
+                  f'{bounds(n["x"], n["y"], n["w"], n["h"])}{lab}</bpmndi:BPMNShape>')
     for a in ANN:
         di.append(f'      <bpmndi:BPMNShape id="{a["id"]}_di" bpmnElement="{a["id"]}">'
                   f'{bounds(a["x"], a["y"], a["w"], a["h"])}</bpmndi:BPMNShape>')
         di.append(f'      <bpmndi:BPMNEdge id="Assoc_{a["id"]}_di" bpmnElement="Assoc_{a["id"]}">'
                   f'{wps(list(reversed(a["pts"])))}</bpmndi:BPMNEdge>')
     for f in F + MSG:
-        di.append(f'      <bpmndi:BPMNEdge id="{f["id"]}_di" bpmnElement="{f["id"]}">{wps(f["pts"])}</bpmndi:BPMNEdge>')
+        lab = ""
+        if f.get("name") and f.get("label_at"):
+            lx, ly = f["label_at"]
+            lab = f"<bpmndi:BPMNLabel>{bounds(lx, ly - 8, len(f['name']) * 7 + 4, 16)}</bpmndi:BPMNLabel>"
+        di.append(f'      <bpmndi:BPMNEdge id="{f["id"]}_di" bpmnElement="{f["id"]}">{wps(f["pts"])}{lab}</bpmndi:BPMNEdge>')
 
     msgs = "\n".join(
         f'    <bpmn:messageFlow id="{m["id"]}" name={quoteattr(m["name"])} sourceRef="{m["src"]}" targetRef="{m["tgt"]}"/>'
