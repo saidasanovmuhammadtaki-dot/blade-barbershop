@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лабораторная работа №8. BPMN — часть 2</title>
+<style>
+body{margin:0;background:#f6f4f1;color:#1f1f1f;font:17px/1.6 Arial,Helvetica,sans-serif}
+header{background:#080808;color:#F0EDE8;padding:2.2rem 1.5rem;text-align:center}
+header h1{margin:0 0 .4rem;font-size:2rem} header p{margin:.2rem 0;color:#E8353C}
+main{max-width:1300px;margin:0 auto;padding:1.5rem}
+section{background:#fff;border-radius:12px;padding:1.5rem 1.8rem;margin:1.5rem 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h2{color:#C1272D;margin-top:0} figure{margin:0;overflow-x:auto} li{margin:.35rem 0}
+table{border-collapse:collapse;width:100%} td,th{border:1px solid #ccc;padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{background:#faf3e8}
+</style></head><body>
+<header><h1>Лабораторная работа №8. BPMN — часть 2</h1><p>Вариант 18. Организация корпоративного мероприятия агентством (утверждение бюджета, параллельное бронирование площадки и поиск ведущего, выбор опций: кейтеринг/фотограф/трансфер для гостей).</p><p style="color:#F0EDE8">Выполнил: Мамадорифов Таки</p></header>
+<main>
+<section><h2>BPMN-схема процесса</h2><figure><svg style="width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 640" width="1640" height="640" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<defs>
+<marker id="seqArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+  <path d="M0,0 L12,6 L0,12 Z" fill="#1f1f1f"/></marker>
+<marker id="msgArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto">
+  <path d="M0,0 L12,6 L0,12 Z" fill="white" stroke="#1f1f1f" stroke-width="1.3"/></marker>
+<marker id="msgStart" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse">
+  <circle cx="5" cy="5" r="4" fill="white" stroke="#1f1f1f" stroke-width="1.3"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="20" y="20" width="1600" height="60" fill="#f4f4f4" stroke="#1f1f1f" stroke-width="2"/>
+<text x="820.0" y="50.0" font-size="15" text-anchor="middle" dominant-baseline="middle" font-weight="bold" fill="#1f1f1f" style="">Клиент (компания-заказчик)</text>
+<rect x="20" y="140" width="1600" height="470" fill="white" stroke="#1f1f1f" stroke-width="2"/><line x1="54" y1="140" x2="54" y2="610" stroke="#1f1f1f" stroke-width="2"/>
+<text x="37.0" y="375.0" font-size="14" font-weight="bold" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 37.0 375.0)" fill="#1f1f1f">Event-агентство</text>
+<line x1="84" y1="140" x2="84" y2="330" stroke="#1f1f1f" stroke-width="1.2"/><text x="69" y="235.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 69 235.0)" fill="#1f1f1f">Менеджер проекта</text>
+<line x1="54" y1="330" x2="1620" y2="330" stroke="#1f1f1f" stroke-width="1.4"/>
+<line x1="84" y1="330" x2="84" y2="610" stroke="#1f1f1f" stroke-width="1.2"/><text x="69" y="470.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 69 470.0)" fill="#1f1f1f">Координатор</text>
+<path d="M844,150 L830,150 L830,206 L844,206" fill="none" stroke="#1f1f1f" stroke-width="1.6"/>
+<text x="838" y="170.8" font-size="12" text-anchor="start" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Смета дорабатывается, пока</text>
+<text x="838" y="185.2" font-size="12" text-anchor="start" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">клиент не утвердит бюджет</text>
+<polyline points="830,195 698,240" fill="none" stroke="#555" stroke-width="1.5" stroke-dasharray="2 4" stroke-linecap="round"/>
+<path d="M1094,160 L1080,160 L1080,216 L1094,216" fill="none" stroke="#1f1f1f" stroke-width="1.6"/>
+<text x="1088" y="180.8" font-size="12" text-anchor="start" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Можно выбрать одну, две или</text>
+<text x="1088" y="195.2" font-size="12" text-anchor="start" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">все три опции</text>
+<polyline points="1090,216 1096,443" fill="none" stroke="#555" stroke-width="1.5" stroke-dasharray="2 4" stroke-linecap="round"/>
+<polyline points="135,250 145,250" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="265,250 290,250" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="410,250 435,250" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="555,250 585,250" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="625,250 655,250" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="680,225 680,200" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<text x="688" y="213.0" font-size="12" text-anchor="start" dominant-baseline="middle" font-weight="normal" fill="#333" style="">Нет</text>
+<polyline points="640,175 495,175 495,215" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="705,250 770,250 770,440" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<text x="728" y="240.0" font-size="12" text-anchor="start" dominant-baseline="middle" font-weight="normal" fill="#333" style="">Да</text>
+<polyline points="795,465 810,465 810,420 830,420" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="770,490 770,535 830,535" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="970,420 1020,420 1020,440" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="970,535 1020,535 1020,490" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="1045,465 1075,465" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="1100,440 1100,385 1200,385" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<text x="1106" y="374.0" font-size="12" text-anchor="start" dominant-baseline="middle" font-weight="normal" fill="#333" style="">кейтеринг</text>
+<polyline points="1125,465 1200,465" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<text x="1130" y="454.0" font-size="12" text-anchor="start" dominant-baseline="middle" font-weight="normal" fill="#333" style="">фотограф</text>
+<polyline points="1100,490 1100,545 1200,545" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<text x="1106" y="534.0" font-size="12" text-anchor="start" dominant-baseline="middle" font-weight="normal" fill="#333" style="">трансфер</text>
+<polyline points="1350,385 1400,385 1400,440" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="1350,465 1375,465" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="1350,545 1400,545 1400,490" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="1425,465 1465,465 1465,285" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="1530,250 1560,250" fill="none" stroke="#1f1f1f" stroke-width="1.6" marker-end="url(#seqArrow)"/>
+<polyline points="115,80 115,230" fill="none" stroke="#1f1f1f" stroke-width="1.5" stroke-dasharray="8 5" marker-start="url(#msgStart)" marker-end="url(#msgArrow)"/>
+<text x="123" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" font-weight="normal" fill="#333" style="font-style:italic;">заявка</text>
+<polyline points="470,215 470,80" fill="none" stroke="#1f1f1f" stroke-width="1.5" stroke-dasharray="8 5" marker-start="url(#msgStart)" marker-end="url(#msgArrow)"/>
+<text x="478" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" font-weight="normal" fill="#333" style="font-style:italic;">смета</text>
+<polyline points="605,80 605,230" fill="none" stroke="#1f1f1f" stroke-width="1.5" stroke-dasharray="8 5" marker-start="url(#msgStart)" marker-end="url(#msgArrow)"/>
+<text x="613" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" font-weight="normal" fill="#333" style="font-style:italic;">решение по бюджету и выбор опций</text>
+<polyline points="1580,230 1580,80" fill="none" stroke="#1f1f1f" stroke-width="1.5" stroke-dasharray="8 5" marker-start="url(#msgStart)" marker-end="url(#msgArrow)"/>
+<text x="1540" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" font-weight="normal" fill="#333" style="font-style:italic;">счёт</text>
+<circle cx="115" cy="250" r="20" fill="#e8f5e9" stroke="#1f1f1f" stroke-width="2"/>
+<rect x="105.5" y="243.5" width="19.0" height="13.0" fill="white" stroke="#1f1f1f" stroke-width="1.4"/><polyline points="105.5,243.5 115,250.7 124.5,243.5" fill="none" stroke="#1f1f1f" stroke-width="1.4"/>
+<text x="115" y="287.6" font-size="12" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Заявка на</text>
+<text x="115" y="302.0" font-size="12" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">корпоратив</text>
+<rect x="145" y="215" width="120" height="70" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<circle cx="157" cy="225" r="4.2" fill="white" stroke="#1f1f1f" stroke-width="1.2"/><path d="M150,237 Q150,229 157,229 Q164,229 164,237 Z" fill="white" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="205.0" y="249.2" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Собрать</text>
+<text x="205.0" y="264.8" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">требования</text>
+<rect x="290" y="215" width="120" height="70" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<circle cx="302" cy="225" r="4.2" fill="white" stroke="#1f1f1f" stroke-width="1.2"/><path d="M295,237 Q295,229 302,229 Q309,229 309,237 Z" fill="white" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="350.0" y="249.2" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Составить</text>
+<text x="350.0" y="264.8" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">смету</text>
+<rect x="435" y="215" width="120" height="70" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<rect x="443" y="223" width="16" height="11" fill="#1f1f1f"/><polyline points="443,223 451,229 459,223" fill="none" stroke="white" stroke-width="1.2"/>
+<text x="495.0" y="241.4" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Отправить</text>
+<text x="495.0" y="257.0" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">смету</text>
+<text x="495.0" y="272.6" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">клиенту</text>
+<circle cx="605" cy="250" r="20" fill="#fffde7" stroke="#1f1f1f" stroke-width="1.6"/><circle cx="605" cy="250" r="16" fill="none" stroke="#1f1f1f" stroke-width="1.6"/>
+<rect x="595.5" y="243.5" width="19.0" height="13.0" fill="white" stroke="#1f1f1f" stroke-width="1.4"/><polyline points="595.5,243.5 605,250.7 614.5,243.5" fill="none" stroke="#1f1f1f" stroke-width="1.4"/>
+<text x="605" y="287.6" font-size="12" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Ответ клиента</text>
+<polygon points="680,225 705,250 680,275 655,250" fill="#fff3e0" stroke="#1f1f1f" stroke-width="1.8"/>
+<line x1="670.5" y1="240.5" x2="689.5" y2="259.5" stroke="#1f1f1f" stroke-width="4"/><line x1="670.5" y1="259.5" x2="689.5" y2="240.5" stroke="#1f1f1f" stroke-width="4"/>
+<rect x="640" y="150" width="150" height="50" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<circle cx="652" cy="160" r="4.2" fill="white" stroke="#1f1f1f" stroke-width="1.2"/><path d="M645,172 Q645,164 652,164 Q659,164 659,172 Z" fill="white" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="715.0" y="174.2" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Скорректировать</text>
+<text x="715.0" y="189.8" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">смету</text>
+<polygon points="770,440 795,465 770,490 745,465" fill="#fff3e0" stroke="#1f1f1f" stroke-width="1.8"/>
+<line x1="757.5" y1="465" x2="782.5" y2="465" stroke="#1f1f1f" stroke-width="4"/><line x1="770" y1="452.5" x2="770" y2="477.5" stroke="#1f1f1f" stroke-width="4"/>
+<rect x="830" y="390" width="140" height="60" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<circle cx="842" cy="400" r="4.2" fill="white" stroke="#1f1f1f" stroke-width="1.2"/><path d="M835,412 Q835,404 842,404 Q849,404 849,412 Z" fill="white" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="900.0" y="419.2" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Забронировать</text>
+<text x="900.0" y="434.8" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">площадку</text>
+<rect x="830" y="505" width="140" height="60" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<circle cx="842" cy="515" r="4.2" fill="white" stroke="#1f1f1f" stroke-width="1.2"/><path d="M835,527 Q835,519 842,519 Q849,519 849,527 Z" fill="white" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="900.0" y="542.0" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Найти ведущего</text>
+<polygon points="1020,440 1045,465 1020,490 995,465" fill="#fff3e0" stroke="#1f1f1f" stroke-width="1.8"/>
+<line x1="1007.5" y1="465" x2="1032.5" y2="465" stroke="#1f1f1f" stroke-width="4"/><line x1="1020" y1="452.5" x2="1020" y2="477.5" stroke="#1f1f1f" stroke-width="4"/>
+<polygon points="1100,440 1125,465 1100,490 1075,465" fill="#fff3e0" stroke="#1f1f1f" stroke-width="1.8"/>
+<circle cx="1100" cy="465" r="11.2" fill="none" stroke="#1f1f1f" stroke-width="3.2"/>
+<rect x="1200" y="357" width="150" height="56" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<circle cx="1212" cy="367" r="4.2" fill="white" stroke="#1f1f1f" stroke-width="1.2"/><path d="M1205,379 Q1205,371 1212,371 Q1219,371 1219,379 Z" fill="white" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="1275.0" y="384.2" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Заказать</text>
+<text x="1275.0" y="399.8" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">кейтеринг</text>
+<rect x="1200" y="437" width="150" height="56" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<circle cx="1212" cy="447" r="4.2" fill="white" stroke="#1f1f1f" stroke-width="1.2"/><path d="M1205,459 Q1205,451 1212,451 Q1219,451 1219,459 Z" fill="white" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="1275.0" y="464.2" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Договориться с</text>
+<text x="1275.0" y="479.8" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">фотографом</text>
+<rect x="1200" y="517" width="150" height="56" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<circle cx="1212" cy="527" r="4.2" fill="white" stroke="#1f1f1f" stroke-width="1.2"/><path d="M1205,539 Q1205,531 1212,531 Q1219,531 1219,539 Z" fill="white" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="1275.0" y="544.2" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Организовать</text>
+<text x="1275.0" y="559.8" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">трансфер гостей</text>
+<polygon points="1400,440 1425,465 1400,490 1375,465" fill="#fff3e0" stroke="#1f1f1f" stroke-width="1.8"/>
+<circle cx="1400" cy="465" r="11.2" fill="none" stroke="#1f1f1f" stroke-width="3.2"/>
+<rect x="1400" y="215" width="130" height="70" rx="11" fill="#fff8e7" stroke="#1f1f1f" stroke-width="1.8"/>
+<text x="1465.0" y="238.2" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Провести</text>
+<text x="1465.0" y="253.8" font-size="13" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">мероприятие</text>
+<rect x="1458.0" y="268" width="14" height="14" fill="white" stroke="#1f1f1f" stroke-width="1.3"/><line x1="1461.0" y1="275" x2="1469.0" y2="275" stroke="#1f1f1f" stroke-width="1.5"/><line x1="1465.0" y1="271" x2="1465.0" y2="279" stroke="#1f1f1f" stroke-width="1.5"/>
+<circle cx="1580" cy="250" r="20" fill="#fdecea" stroke="#1f1f1f" stroke-width="4.5"/>
+<rect x="1570.5" y="243.5" width="19.0" height="13.0" fill="#1f1f1f" stroke="#1f1f1f" stroke-width="1.4"/><polyline points="1570.5,243.5 1580,250.7 1589.5,243.5" fill="none" stroke="white" stroke-width="1.4"/>
+<text x="1580" y="287.6" font-size="12" text-anchor="middle" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Счёт выставлен</text>
+<text x="690" y="288.0" font-size="12" text-anchor="start" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">Бюджет</text>
+<text x="690" y="303.0" font-size="12" text-anchor="start" dominant-baseline="middle" font-weight="normal" fill="#1f1f1f" style="">утверждён?</text>
+</svg>
+</figure></section>
+<section><h2>Участники</h2><ul><li><b>Клиент (компания-заказчик)</b> — внешний участник; показан свёрнутым пулом, с агентством общается только сообщениями: заявка, смета, решение по бюджету и выбор опций, счёт.</li><li><b>Event-агентство → дорожка «Менеджер проекта»</b> — ведёт клиента: собирает требования, готовит и корректирует смету, проводит мероприятие.</li><li><b>Event-агентство → дорожка «Координатор»</b> — работает с подрядчиками: площадка, ведущий, кейтеринг, фотограф, трансфер.</li></ul></section>
+<section><h2>Ход процесса</h2><ol><li>Процесс запускается, когда от клиента приходит заявка на корпоратив (начальное событие-сообщение).</li><li>Менеджер собирает требования (дата, число гостей, формат), составляет смету и отправляет её клиенту.</li><li>Агентство ждёт ответа клиента (промежуточное событие-сообщение).</li><li>XOR «Бюджет утверждён?»: если нет — менеджер корректирует смету и снова отправляет её клиенту (цикл); если да — процесс идёт дальше.</li><li>AND: координатор одновременно бронирует площадку и ищет ведущего. Сходящий параллельный шлюз ждёт, пока будут выполнены обе задачи.</li><li>OR «Какие опции выбрал клиент?»: запускаются только выбранные ветви — кейтеринг, фотограф, трансфер гостей (одна, две или все три). Сходящий инклюзивный шлюз ждёт все запущенные ветви.</li><li>Менеджер проводит мероприятие (свёрнутый подпроцесс), после чего клиенту выставляется итоговый счёт (конечное событие-сообщение).</li></ol></section>
+<section><h2>Три вида шлюзов</h2><table><tr><th>Шлюз</th><th>Где в процессе</th><th>Почему именно он</th></tr><tr><td>Эксклюзивный (XOR, «×»)</td><td>Бюджет утверждён?</td><td>Ровно один исход: смета утверждена или уходит на доработку.</td></tr><tr><td>Параллельный (AND, «+»)</td><td>Бронирование площадки + поиск ведущего</td><td>Работы независимы и идут одновременно; дальше — только когда готовы обе.</td></tr><tr><td>Инклюзивный (OR, «○»)</td><td>Кейтеринг / фотограф / трансфер</td><td>Выполняются только опции, выбранные клиентом (любая комбинация).</td></tr></table></section>
+</main></body></html>
